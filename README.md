@@ -4,6 +4,10 @@ A minimal, zero-bloat native Android app written in Kotlin (plain XML UI, no And
 
 > **Made entirely using [Google Antigravity](https://antigravity.google).**
 
+## Download
+
+Grab the latest APK (`BTBatteryAlert-v1.1.apk`) from [GitHub Releases](https://github.com/trollsama/bt-battery-alert/releases/latest).
+
 ## Features
 
 - **Zero-bloat footprint:** Pure Android framework APIs + Kotlin stdlib only (`dependencies {}` is empty). Debug APK is ~822 KB.
@@ -13,7 +17,7 @@ A minimal, zero-bloat native Android app written in Kotlin (plain XML UI, no And
   - Tracks `BluetoothDevice.ACTION_ACL_CONNECTED` and `ACTION_ACL_DISCONNECTED`.
   - Falls back to `device.getBatteryLevel()` via reflection on connect and on service start, ignoring invalid readings outside `0..100`.
 - **Smart debouncing with hysteresis:** Notifies once per drop below the threshold per device MAC address. Resets only after the battery climbs back above `threshold + 5%`, or after the device disconnects and reconnects.
-- **Configurable threshold:** Editable numeric threshold persisted in `SharedPreferences` (default `20%`, valid range `1–99%`).
+- **Configurable global & per-device thresholds:** Editable global numeric threshold persisted in `SharedPreferences` (default `20%`, valid range `1–99%`), plus optional per-device custom overrides via **Set Alert** next to any tracked device (with one-tap reset to default).
 - **Simple, direct UI:**
   - Live permission status indicators for Bluetooth, Notifications, and Battery Optimization with Grant / Settings / Ignore buttons.
   - Start / Stop monitoring switch (persisted across reboots).

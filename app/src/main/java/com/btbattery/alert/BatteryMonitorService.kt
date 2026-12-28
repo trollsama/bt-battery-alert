@@ -24,7 +24,7 @@ class BatteryMonitorService : Service() {
             val device = extractBluetoothDevice(intent) ?: return
             val mac = device.address ?: return
             val name = safeDeviceName(device)
-            val threshold = Prefs.getThreshold(context)
+            val threshold = Prefs.getEffectiveThreshold(context, mac)
 
             when (action) {
                 ACTION_BATTERY_LEVEL_CHANGED -> {
@@ -133,11 +133,11 @@ class BatteryMonitorService : Service() {
             null
         } ?: return
 
-        val threshold = Prefs.getThreshold(this)
         for (device in bonded) {
             if (isDeviceConnectedReflection(device)) {
                 val mac = device.address ?: continue
                 val name = safeDeviceName(device)
+                val threshold = Prefs.getEffectiveThreshold(this, mac)
                 val level = getBatteryLevelReflection(device).takeIf { it in 0..100 }
                 val shouldNotify = DeviceBatteryStore.onConnected(mac, name, level, threshold)
                 if (shouldNotify && level != null) {
