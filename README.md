@@ -10,7 +10,7 @@ Grab the latest APK (`BTBatteryAlert-v1.1.apk`) from [GitHub Releases](https://g
 
 ## Features
 
-- **Zero-bloat footprint:** Pure Android framework APIs + Kotlin stdlib only (`dependencies {}` is empty). Debug APK is ~822 KB.
+- **Zero-bloat footprint:** Pure Android framework APIs + Kotlin stdlib only (`dependencies {}` is empty). APK is ~825 KB.
 - **Event-driven, negligible battery drain:** Runs a lightweight `connectedDevice` foreground service with a dynamic `BroadcastReceiver` — no polling loops, timers, wake locks, or active Bluetooth scanning.
 - **Broadcast & reflection support:**
   - Listens for `android.bluetooth.device.action.BATTERY_LEVEL_CHANGED` (`android.bluetooth.device.extra.BATTERY_LEVEL`).
@@ -54,10 +54,10 @@ Prerequisites: **JDK 17** and **Android SDK 35** (configured via `ANDROID_HOME` 
 .\gradlew.bat assembleDebug
 ```
 
-The generated debug APK will be located at:
+The generated APK will be located at:
 
 ```text
-app/build/outputs/apk/debug/app-debug.apk
+app/build/outputs/apk/debug/BTBatteryAlert-v1.1.apk
 ```
 
 ## Project Structure
